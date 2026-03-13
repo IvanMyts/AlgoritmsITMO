@@ -34,4 +34,5 @@ int main() {
     last = x;
   }
   cout << ansl + 1 << ' ' << ansr + 1;
+  // CHECK
 }
