@@ -1,0 +1,50 @@
+#include <algorithm>
+#include <cmath>
+#include <deque>
+#include <iomanip>
+#include <iostream>
+#include <list>
+#include <map>
+#include <queue>
+#include <random>
+#include <set>
+#include <stack>
+#include <string>
+#include <vector>
+#define ll long long
+
+using namespace std;
+
+const int INF = 1e9;
+
+int main() {
+  int n, k, p;
+  cin >> n >> k >> p;
+  vector<int> carsOrder(p);
+  set<pair<int, int>, comp> cars;
+  for (int i = 0; i < p; i++) {
+    cin >> carsOrder[i];
+  }
+  vector<int> nextCar(p);
+  vector<int> lastSeen(p, INF);
+  for (int i = p; i >= 0; i--) {
+    nextCar[i] = lastSeen[carsOrder[i]];
+    lastSeen[carsOrder[i]] = i;
+  }
+  int ans = 0;
+  for (int i = 0; i < p; i++) {
+    if (cars.find({carsOrder[i], i}) != cars.end()) {
+      cars.erase({carsOrder[i], i});
+      cars.insert({carsOrder[i], nextCar[i]});
+      continue;
+    } else if (cars.size() < k) {
+      ans++;
+      cars.insert({carsOrder[i], nextCar[i]});
+    } else {
+      ans++;
+      cars.erase(*cars.begin());
+      cars.insert({carsOrder[i], nextCar[i]});
+    }
+  }
+  cout << ans;
+}
