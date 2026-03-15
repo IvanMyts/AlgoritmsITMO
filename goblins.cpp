@@ -15,36 +15,32 @@
 
 using namespace std;
 
-const int INF = 1e9;
-
 int main() {
-  int n, k, p;
-  cin >> n >> k >> p;
-  vector<int> carsOrder(p);
-  set<pair<int, int>, comp> cars;
-  for (int i = 0; i < p; i++) {
-    cin >> carsOrder[i];
-  }
-  vector<int> nextCar(p);
-  vector<int> lastSeen(p, INF);
-  for (int i = p; i >= 0; i--) {
-    nextCar[i] = lastSeen[carsOrder[i]];
-    lastSeen[carsOrder[i]] = i;
-  }
-  int ans = 0;
-  for (int i = 0; i < p; i++) {
-    if (cars.find({carsOrder[i], i}) != cars.end()) {
-      cars.erase({carsOrder[i], i});
-      cars.insert({carsOrder[i], nextCar[i]});
-      continue;
-    } else if (cars.size() < k) {
-      ans++;
-      cars.insert({carsOrder[i], nextCar[i]});
-    } else {
-      ans++;
-      cars.erase(*cars.begin());
-      cars.insert({carsOrder[i], nextCar[i]});
+  int n, x;
+  char c;
+  cin >> n;
+  deque<int> goblins1, goblins2;
+  for (int i = 0; i < n; i++) {
+    cin >> c;
+    if (c == '+') {
+      cin >> x;
+      goblins1.push_back(x);
+    }
+    if (c == '-') {
+      cout << goblins2.front() << '\n';
+      goblins2.pop_front();
+    }
+    if (c == '*') {
+      cin >> x;
+      goblins2.push_back(x);
+    }
+    if (goblins1.size() > goblins2.size()) {
+      goblins2.push_back(goblins1.front());
+      goblins1.pop_front();
+    }
+    if (goblins2.size() > goblins1.size() + 1) {
+      goblins1.push_front(goblins2.back());
+      goblins2.pop_back();
     }
   }
-  cout << ans;
 }
